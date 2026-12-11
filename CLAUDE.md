@@ -4,12 +4,12 @@ The website of Precise People, Precise MGMT's HR side, built and kept by Alycia.
 
 The site is plain HTML, CSS and JavaScript in `site/`, with no build step: no frameworks, no packages, nothing to install. Netlify puts `site/` online as it is.
 
-This repo is public: anyone can read every file and every branch, drafts included. Never put anything in it that is not meant for the public site, such as staff names and details, pay, or anything private; if the person asks for that, tell them why and leave it out.
+This repo is public: anyone can read every file and every branch, drafts included. Never put anything in it that is not meant for the public site, such as private staff details, pay, or anything else private; if the person asks for that, tell them why and leave it out. If something private was already pushed, stop and tell them: a new commit does not remove it from the history, and removing it needs Miguel.
 
 ## Each change
 
 1. Start from the live site: `git fetch origin main`, then a new branch from `origin/main`, named for the change (for example `fix-contact-typo`). One change per branch.
-2. Change only files in `site/`, and run every search and replace on `site/` only, never on the whole repo. Keep the look of pages already live unless the person asks to change it. If they give you pages drafted elsewhere, rebuild them as plain HTML and CSS in `site/`. If `site/_redirects` exists, never remove a rule from it: each one keeps an old link working.
+2. Change only files in `site/`, and run every search and replace on `site/` only, never on the whole repo. Keep the look of pages already live unless the person asks to change it. If `site/_redirects` exists, never remove a rule from it: each one keeps an old link working.
 3. Commit, then push the branch as its own command: `git push -u origin <branch>`.
 4. Open a pull request into `main`. In a cloud session `gh pr` does not work, so use `gh api repos/precisemgmt/precise-people-website/pulls -f title='<what changed>' -f head=<branch> -f base=main`, or the GitHub connector's `create_pull_request`. If neither works, ask the person to press **Create PR** on the session's Changes card.
 5. Give the person the preview link, `https://deploy-preview-<number>--precise-people-website.netlify.app`, where `<number>` is the pull request's number. Say in one or two lines what changed, and that the page shows "Not Found" until the preview is built, so they may need to wait a moment and reload.

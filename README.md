@@ -1,14 +1,15 @@
 # precisepeoplellc.com
 
-The website of Precise People, Precise MGMT's HR side, built and kept by Alycia with Claude Code. Hosted on Netlify (team "William Clanton's team", site precise-people-website). The site is plain HTML, CSS and JavaScript, with no build step.
+The website of Precise People, Precise MGMT's HR side, built and kept by Alycia with Claude Code. Hosted on Netlify (team "William Clanton's team", site precise-people-website).
 
-This repo is public: anyone can read it. Nothing goes in it that is not meant for the public site.
+This repo is public; what may go in it is in `CLAUDE.md`.
 
 ## What is here
 
 - `site/`: the website, and the only folder Netlify publishes (publish directory `site`, no build command).
 - `CLAUDE.md`: the steps a Claude session follows to change the site: a branch, a pull request, the Deploy Preview link, and a merge only on the person's yes.
-- `.claude/settings.json` and `.claude/guard.sh`: the guard Claude Code runs before each shell command and connector tool, and the deny rules that keep Claude's file tools out of `.claude/` and `CLAUDE.md`. What the guard allows, refuses and asks about is listed at the top of `guard.sh`.- `test/guard-test.sh`: the guard's test. Run `bash test/guard-test.sh`; it needs bash, git and jq, and reaches nothing online.
+- `.claude/settings.json` and `.claude/guard.sh`: the guard Claude Code runs before each shell command and connector tool, and the deny rules that keep Claude's file tools out of `.claude/` and `CLAUDE.md`. What the guard allows, refuses and asks about is listed at the top of `guard.sh`.
+- `test/guard-test.sh`: the guard's test. Run `bash test/guard-test.sh`; it needs bash, git and jq, and reaches nothing online.
 
 What is on `main` is live: merging a pull request publishes it, and each pull request gets a Deploy Preview first. Miguel merges changes outside `site/` himself on github.com.
 

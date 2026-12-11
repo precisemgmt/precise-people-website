@@ -295,9 +295,9 @@ sh_case deny  "gh pr merge 2" '(final)'
 sh_case deny  'gh pr merge 99' 'could not fetch'
 sh_case deny  'gh pr merge' 'by its number'
 sh_case deny  'gh pr merge fix-typo' 'by its number'
-sh_case deny  "gh pr merge 1 -R precisemgmt/eva --match-head-commit $H1" 'only merges pull requests on'
+sh_case deny  "gh pr merge 1 -R precisemgmt/other-repo --match-head-commit $H1" 'only merges pull requests on'
 sh_case deny  "gh api -X PUT repos/precisemgmt/precise-people-website/pulls/2/merge -f sha=$H2" 'outside site/'
-sh_case deny  "gh api -X PUT repos/precisemgmt/eva/pulls/1/merge -f sha=$H1" 'only merges pull requests on'
+sh_case deny  "gh api -X PUT repos/precisemgmt/other-repo/pulls/1/merge -f sha=$H1" 'only merges pull requests on'
 sh_case deny  "gh pr merge 1 --match-head-commit $H1 && gh pr merge 3 --match-head-commit $H3" '3 rules where main has 4'
 
 echo "GitHub tools from a connector"
@@ -330,7 +330,7 @@ mcp_case deny  mcp__GitHub__merge_pull_request "{$R,\"pullNumber\":1,\"expectedH
 mcp_case deny  mcp__GitHub__merge_pull_request "{$R,\"pullNumber\":2,\"expectedHeadSha\":\"$H2\"}" 'outside site/'
 mcp_case deny  mcp__GitHub__merge_pull_request "{$R,\"pullNumber\":3,\"expectedHeadSha\":\"$H3\"}" '3 rules where main has 4'
 mcp_case deny  mcp__GitHub__merge_pull_request "{$R,\"pullNumber\":5,\"expectedHeadSha\":\"$H5\"}" 'outside site/'
-mcp_case deny  mcp__GitHub__merge_pull_request '{"owner":"precisemgmt","repo":"eva","pullNumber":1}' 'only merges pull requests on'
+mcp_case deny  mcp__GitHub__merge_pull_request '{"owner":"precisemgmt","repo":"other-repo","pullNumber":1}' 'only merges pull requests on'
 mcp_case deny  mcp__GitHub__merge_pull_request "{$R}" 'by its number'
 
 echo "The same tools under a renamed server"
