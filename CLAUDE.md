@@ -4,7 +4,7 @@ The website of Precise People, Precise MGMT's HR side, built and kept by Alycia.
 
 The site is plain HTML, CSS and JavaScript in `site/`, with no build step: no frameworks, no packages, nothing to install. Netlify puts `site/` online as it is.
 
-This repo is public: anyone can read every file and every branch, drafts included. Never put anything in it that is not meant for the public site, such as private staff details, pay, or anything else private; if the person asks for that, tell them why and leave it out. If something private was already pushed, tell them at once, take it out of `site/` as a change like any other (if it is already live, undo the published change, below), and tell them it stays in the repo's history, readable by anyone, until Miguel removes it.
+This repo is public: anyone can read every file and every branch, drafts included. Never put anything in it that is not meant for the public site, such as private staff details, pay, or anything else private; if the person asks for that, tell them why and leave it out. If something private was already pushed, tell them at once, take it out of `site/` on the branch that holds it (step 6), so its preview no longer shows it (if it is already live, undo the published change, below), and tell them it stays in the repo's history, readable by anyone, until Miguel removes it, so they should tell Miguel now.
 
 ## Each change
 
